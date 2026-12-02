@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import {
   about,
   caseStudies,
@@ -163,18 +163,18 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
     <>
       <div
         inert={open !== null}
-        style={{ minHeight: "100vh", boxSizing: "border-box", padding: 12 }}
+        style={{ minHeight: "100vh", boxSizing: "border-box", padding: 16 }}
       >
-        <div className="shell" style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" }}>
+        <div className="shell" style={{ display: "flex", flexWrap: "wrap", gap: "24px 8px", alignItems: "flex-start" }}>
           {/* ============ LEFT COLUMN ============ */}
-          <aside className="side" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <aside className="side" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <ProfileCard ref={profileRef} />
 
             {/* Clients */}
             <section
               aria-label="Clients and employers"
               className="span-all clients-card"
-              style={{ ...cardBase, padding: "16px 20px 20px", display: "flex", flexDirection: "column", gap: 16 }}
+              style={{ ...cardBase, padding: 16, display: "flex", flexDirection: "column", gap: 16 }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, fontWeight: 500, color: meta }}>
                 <span style={{ flex: 1 }}>Clients</span>
@@ -236,7 +236,7 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
             <section
               aria-label="Location and local time"
               className="dots location-card"
-              style={{ ...cardBase, backgroundColor: "var(--card)", padding: 20, display: "flex", flexDirection: "column", gap: 4 }}
+              style={{ ...cardBase, backgroundColor: "var(--card)", padding: 16, display: "flex", flexDirection: "column", gap: 4 }}
             >
               <span style={{ fontSize: 11, fontWeight: 500, color: meta }}>Located in</span>
               <span style={{ fontSize: 15, fontWeight: 700 }}>{location.city}</span>
@@ -250,7 +250,7 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
             {/* About & Resume */}
             <section
               aria-label="About and resume"
-              style={{ ...cardBase, padding: 20, display: "flex", flexDirection: "column", gap: 16 }}
+              style={{ ...cardBase, padding: 16, display: "flex", flexDirection: "column", gap: 16 }}
             >
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <span style={{ fontSize: 15, fontWeight: 700 }}>{about.title}</span>
@@ -285,14 +285,14 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
           </aside>
 
           {/* ============ MAIN ============ */}
-          <main className="main" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <main className="main" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <h2 className="sr-only case-row-label">Featured case studies</h2>
             <div
               className="case-row"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
-                gap: 10,
+                gap: 8,
               }}
             >
               {caseStudies.map((cs, i) => (
@@ -301,13 +301,16 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
             </div>
 
             <h2 className="sr-only">Selected work</h2>
-            <Masonry
-              items={visualWork.map((w) => ({
-                key: w.id,
-                ratio: workRatio(w),
-                node: <WorkCard w={w} onClick={() => openAt(workIndex(w.id))} />,
-              }))}
-            />
+            {/* Bento: cell sizes are set per project in globals.css (.b-<id>) */}
+            <div className="bento-wrap">
+              <div className="bento">
+                {visualWork.map((w) => (
+                  <div key={w.id} className={`bento-cell b-${w.id}`}>
+                    <WorkCard w={w} onClick={() => openAt(workIndex(w.id))} />
+                  </div>
+                ))}
+              </div>
+            </div>
           </main>
         </div>
       </div>
@@ -329,9 +332,9 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
           zIndex: 40,
           display: "flex",
           alignItems: "center",
-          gap: 10,
+          gap: 8,
           height: 44,
-          padding: "0 14px 0 6px",
+          padding: "0 12px 0 4px",
           border: 0,
           borderRadius: 999,
           background: "rgba(12,12,12,0.94)",
@@ -441,7 +444,7 @@ function ProfileCard({ ref }: { ref: React.Ref<HTMLElement> }) {
       ref={ref}
       className="span-all profile-card"
       aria-label={`About ${profile.name}`}
-      style={{ ...cardBase, padding: "24px 24px 20px", display: "flex", flexDirection: "column", gap: 16 }}
+      style={{ ...cardBase, padding: 16, display: "flex", flexDirection: "column", gap: 16 }}
     >
       <Avatar size={60} />
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -468,7 +471,7 @@ function ProfileCard({ ref }: { ref: React.Ref<HTMLElement> }) {
         }}
       >
         {bullets.map((b, i) => (
-          <li key={i} style={{ display: "flex", gap: 10 }}>
+          <li key={i} style={{ display: "flex", gap: 8 }}>
             <span
               aria-hidden="true"
               style={{ flexShrink: 0, width: 4, height: 4, marginTop: 8, borderRadius: 999, background: "var(--text)" }}
@@ -551,7 +554,7 @@ function CaseCard({ cs, onClick }: { cs: CaseStudy; onClick: (e: MouseEvent<HTML
       )}
       <div
         style={{
-          padding: "16px 20px 20px",
+          padding: 16,
           display: "flex",
           alignItems: "flex-end",
           justifyContent: "space-between",
@@ -580,15 +583,18 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
       className="reset card-hover"
       aria-label={`Open project: ${w.title}, ${w.type}${w.compare ? ". Before and after" : ""}`}
       onClick={onClick}
-      style={{ ...cardBase, overflow: "hidden" }}
+      style={{ ...cardBase, overflow: "hidden", width: "100%", height: "100%", display: "flex", flexDirection: "column" }}
     >
+      {/* The media keeps its own shape and is cover-fitted into whatever cell the bento gives it */}
+      <div className="bento-media" style={{ ["--r" as string]: mediaRatio(w) } as CSSProperties}>
+        <div className="bento-fit">
       {w.animated === "crm-events" && w.image ? (
         <CrmEventsPreview still={w.image} />
       ) : w.slideshow?.length ? (
         <Slideshow
           slides={w.slideshow}
           phase={0.5}
-          sizes="(max-width: 479px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 30vw, 22vw"
+          sizes="(max-width: 479px) 100vw, (max-width: 1279px) 50vw, 36vw"
         />
       ) : w.video ? (
         <LoopVideo src={w.video.src} poster={w.video.poster} />
@@ -599,11 +605,13 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
           img={w.image}
           label={`[IMAGE ${w.id.replace("work-", "")}]`}
           height={w.image ? undefined : w.placeholderHeight}
-          sizes="(max-width: 479px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 30vw, 22vw"
+          sizes="(max-width: 479px) 100vw, (max-width: 1279px) 50vw, 36vw"
         />
       )}
+        </div>
+      </div>
       {(w.captioned || w.result) && (
-        <div style={{ padding: "12px 16px 16px", display: "flex", flexDirection: "column", gap: 4 }}>
+        <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 4, flexShrink: 0 }}>
           <span style={{ fontSize: 13, fontWeight: 500 }}>{w.title}</span>
           <span style={{ fontSize: 11, color: meta }}>{w.type}</span>
         </div>
@@ -612,74 +620,12 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
   );
 }
 
-/* ---------------- Masonry ---------------- */
+/* ---------------- Bento ---------------- */
 
-/** Approximate height / width of a wall card, used to balance the columns. */
-function workRatio(w: VisualWork) {
-  const caption = w.captioned || w.result ? 0.24 : 0;
-  if (w.video) return w.video.poster.height / w.video.poster.width + caption;
-  if (w.slideshow?.length) return w.slideshow[0].height / w.slideshow[0].width + caption;
-  if (w.compare) return w.compare.after.height / w.compare.after.width + caption;
-  if (w.image) return w.image.height / w.image.width + caption;
-  return w.placeholderHeight / 260 + caption;
-}
-
-/* Column counts from the approved layout: 5 / 4 / 3 / 2 / 1 */
-const COLUMN_QUERIES: [string, number][] = [
-  ["(min-width: 1600px)", 5],
-  ["(min-width: 1280px)", 4],
-  ["(min-width: 768px)", 3],
-  ["(min-width: 480px)", 2],
-];
-
-function useColumnCount() {
-  const [cols, setCols] = useState<number | null>(null);
-  useEffect(() => {
-    const mqs = COLUMN_QUERIES.map(([q, n]) => [window.matchMedia(q), n] as const);
-    const update = () => setCols(mqs.find(([m]) => m.matches)?.[1] ?? 1);
-    update();
-    mqs.forEach(([m]) => m.addEventListener("change", update));
-    return () => mqs.forEach(([m]) => m.removeEventListener("change", update));
-  }, []);
-  return cols;
-}
-
-/**
- * Fills across rows: each card goes into the shortest column, so the first
- * cards in the list always sit along the top of the wall. Before the column
- * count is known (server render), it falls back to CSS columns.
- */
-function Masonry({ items }: { items: { key: string; ratio: number; node: React.ReactNode }[] }) {
-  const cols = useColumnCount();
-  if (cols === null) {
-    return (
-      <div className="masonry">
-        {items.map((it) => (
-          <div key={it.key} className="m-item">
-            {it.node}
-          </div>
-        ))}
-      </div>
-    );
-  }
-  const columns: (typeof items)[] = Array.from({ length: cols }, () => []);
-  const heights = new Array(cols).fill(0);
-  for (const it of items) {
-    const c = heights.indexOf(Math.min(...heights));
-    columns[c].push(it);
-    heights[c] += it.ratio + 0.04;
-  }
-  return (
-    <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-      {columns.map((col, i) => (
-        <div key={i} style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-          {col.map((it) => (
-            <div key={it.key}>{it.node}</div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
+/** Width / height of a wall card's media, so the bento can cover-fit it. */
+function mediaRatio(w: VisualWork) {
+  const m = w.video?.poster ?? w.slideshow?.[0] ?? w.compare?.after ?? w.image;
+  return m ? m.width / m.height : 1;
 }
 
 /* ---------------- Photo gallery carousel ---------------- */
@@ -791,7 +737,7 @@ function PhotoCarousel({ onOpen }: { onOpen: () => void }) {
       >
         <span
           aria-live={running ? "off" : "polite"}
-          style={{ background: "rgba(0,0,0,0.65)", borderRadius: 8, padding: "6px 10px", fontSize: 11, fontWeight: 500, minWidth: 0 }}
+          style={{ background: "rgba(0,0,0,0.65)", borderRadius: 8, padding: "4px 8px", fontSize: 11, fontWeight: 500, minWidth: 0 }}
         >
           {cur.caption}
         </span>
@@ -849,8 +795,8 @@ function CaseClosing({ next, onNext }: { next: LightboxItem; onNext: () => void 
     <aside
       aria-label="What next"
       style={{
-        margin: "0 clamp(20px, 6%, 72px) 64px",
-        padding: "28px clamp(20px, 4%, 40px)",
+        margin: "0 24px 24px",
+        padding: 16,
         borderRadius: 16,
         background: "rgba(232,220,214,0.05)",
         display: "flex",
@@ -879,7 +825,7 @@ function CaseClosing({ next, onNext }: { next: LightboxItem; onNext: () => void 
           href={`mailto:${profile.email}`}
           style={{
             height: 44,
-            padding: "0 20px",
+            padding: "0 16px",
             borderRadius: 999,
             background: "var(--accent)",
             color: "#000000",
@@ -902,7 +848,7 @@ function CaseClosing({ next, onNext }: { next: LightboxItem; onNext: () => void 
             rel="noopener"
             style={{
               height: 44,
-              padding: "0 20px",
+              padding: "0 16px",
               borderRadius: 999,
               background: "rgba(232,220,214,0.08)",
               color: "var(--text)",

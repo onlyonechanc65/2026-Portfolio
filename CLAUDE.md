@@ -18,7 +18,7 @@ Design and build brief for my personal portfolio. Read this before making any de
 
 ### Approved profile copy (use exactly)
 - Name: Chanc Baylor
-- Title line: Senior Product Designer @ ServiceNow
+- Title line: Senior UX Designer @ ServiceNow
 - Intro: "I design task-first enterprise experiences: portals, navigation and internal tools that save people time."
 - Bullets:
   - Onboarding drop-off cut by 35%

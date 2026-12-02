@@ -29,6 +29,27 @@ export const projects: VisualWork[] = [
     },
   },
   {
+    id: "t-rowe-price-headers",
+    title: "T. Rowe Price headers",
+    type: "Campaign headers · Co-branding",
+    captioned: true,
+    placeholderHeight: 0,
+    result: "$1.64M in new AUM from 40+ campaigns in one year",
+    image: img(
+      "t-rowe-price/headers",
+      "Nine co-branded T. Rowe Price campaign headers with partner companies including CarMax, M&T Bank, Syngenta and Experian, each with its own imagery and headline."
+    ),
+    summary: {
+      about:
+        "Co-branded campaign headers pairing T. Rowe Price with partner companies, from a body of 40+ multimedia marketing campaigns I designed and launched with Figma.",
+      results: [
+        "$1.64M in new assets under management within one year",
+        "78% audience capture rate",
+        "40+ multimedia campaigns designed and launched",
+      ],
+    },
+  },
+  {
     id: "linkedin-partner-content",
     title: "LinkedIn partner content and performance analysis",
     type: "Social design · Performance analysis",
@@ -65,27 +86,6 @@ export const projects: VisualWork[] = [
         "Four landscape link posts: Generic pitches don't win transformational deals, Industry fluency: What customers decide on, Showcase your customer success with nomination dates, and AWS and ServiceNow transform experiences."
       ),
     ],
-  },
-  {
-    id: "t-rowe-price-headers",
-    title: "T. Rowe Price headers",
-    type: "Campaign headers · Co-branding",
-    captioned: true,
-    placeholderHeight: 0,
-    result: "$1.64M in new AUM from 40+ campaigns in one year",
-    image: img(
-      "t-rowe-price/headers",
-      "Nine co-branded T. Rowe Price campaign headers with partner companies including CarMax, M&T Bank, Syngenta and Experian, each with its own imagery and headline."
-    ),
-    summary: {
-      about:
-        "Co-branded campaign headers pairing T. Rowe Price with partner companies, from a body of 40+ multimedia marketing campaigns I designed and launched with Figma.",
-      results: [
-        "$1.64M in new assets under management within one year",
-        "78% audience capture rate",
-        "40+ multimedia campaigns designed and launched",
-      ],
-    },
   },
   {
     id: "aerotek",

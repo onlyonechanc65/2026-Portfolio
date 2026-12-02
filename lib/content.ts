@@ -88,7 +88,7 @@ export type VisualWork = {
 
 export const profile = {
   name: "Chanc Baylor",
-  title: "Senior Product Designer",
+  title: "Senior UX Designer",
   company: "ServiceNow",
   photo: { ...IMG["photos/profile"], alt: "Chanc Baylor smiling in glasses and a white shirt" } as Img | undefined,
   intro:

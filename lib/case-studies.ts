@@ -11,7 +11,7 @@ export const partnerPortal: CaseStudy = {
   num: "01",
   title: "Partner portal homepage redesign",
   role: "Product designer",
-  outcome: "Top tasks cut from three clicks to one",
+  outcome: "Onboarding drop-off cut by 35%",
   product: "ServiceNow Partner Portal",
   preview: "portal",
   heroVideo: {
@@ -214,8 +214,8 @@ export const imageBuilder: CaseStudy = {
   slug: "partner-comms-image-builder",
   num: "02",
   title: "Partner Comms Image Builder",
-  role: "Sole designer, built with Claude",
-  outcome: "Thumbnail requests down about 90%",
+  role: "Product designer, built with Claude",
+  outcome: "65+ hours saved in 4 months",
   product: "Self-serve image tool",
   preview: "builder",
   cardSlides: [

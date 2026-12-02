@@ -158,7 +158,7 @@ export function Lightbox({
           right: 80,
           display: "flex",
           flexDirection: "column",
-          gap: 2,
+          gap: 4,
           minWidth: 0,
         }}
       >
@@ -222,11 +222,11 @@ const metaColor = "rgba(232,220,214,0.6)";
 function Summary({ s }: { s: NonNullable<VisualWork["summary"]> }) {
   const p = { margin: 0, fontSize: "clamp(16px, 1.25vw, 18px)", lineHeight: 1.6, color: "var(--text-muted)", textWrap: "pretty" } as const;
   return (
-    <div style={{ padding: "32px clamp(20px, 6%, 56px)", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
       <p style={p}>{s.about}</p>
       {s.did && <p style={p}>{s.did}</p>}
       {s.results.length > 0 && (
-        <section style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 16 }}>
+        <section style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }}>
           <h3 style={{ margin: 0, fontSize: "clamp(22px, 2vw, 26px)", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.15 }}>Impact</h3>
           <ul
             style={{
@@ -235,7 +235,7 @@ function Summary({ s }: { s: NonNullable<VisualWork["summary"]> }) {
               listStyle: "none",
               display: "flex",
               flexDirection: "column",
-              gap: 10,
+              gap: 8,
               maxWidth: "34em",
               fontSize: "clamp(16px, 1.25vw, 18px)",
               lineHeight: 1.55,
@@ -258,9 +258,9 @@ function Summary({ s }: { s: NonNullable<VisualWork["summary"]> }) {
 function VisualDetail({ item }: { item: Exclude<LightboxItem, { kind: "case" }> }) {
   if (item.kind === "stack" && photoStack.photos.length) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 28, padding: "10px 10px 28px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 24, padding: "8px 8px 24px" }}>
         {photoStack.photos.map((ph) => (
-          <figure key={ph.img.src} style={{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+          <figure key={ph.img.src} style={{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
             <Media
               img={ph.img}
               label=""
@@ -276,13 +276,13 @@ function VisualDetail({ item }: { item: Exclude<LightboxItem, { kind: "case" }> 
   if (item.kind === "work" && item.w.compare) {
     const { before, after } = item.w.compare;
     return (
-      <div className="fig-grid pair" style={{ padding: 10 }}>
+      <div className="fig-grid pair" style={{ padding: 8 }}>
         {[
           { img: before, label: "Before" },
           { img: after, label: "After" },
         ].map((x) => (
           <div key={x.label} style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
-            <span style={{ fontSize: 11, fontWeight: 500, color: metaColor, padding: "4px 2px 0", textAlign: "center" }}>{x.label}</span>
+            <span style={{ fontSize: 11, fontWeight: 500, color: metaColor, padding: "4px 0 0", textAlign: "center" }}>{x.label}</span>
             <Media img={x.img} label="" sizes="(max-width: 1580px) 50vw, 710px" style={{ borderRadius: 10, width: `min(100%, calc((100vh - 140px) * ${x.img.width / x.img.height}))`, height: "auto", margin: "0 auto" }} />
           </div>
         ))}
@@ -315,7 +315,7 @@ function VisualDetail({ item }: { item: Exclude<LightboxItem, { kind: "case" }> 
   if (fitOne) {
     const im = imgs[0];
     return (
-      <div style={{ display: "flex", justifyContent: "center", padding: 10 }}>
+      <div style={{ display: "flex", justifyContent: "center", padding: 8 }}>
         <Media
           img={im}
           label=""

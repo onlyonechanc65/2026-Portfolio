@@ -20,10 +20,10 @@ export function CaseStudyArticle({ cs, headingId }: { cs: CaseStudy; headingId?:
       )}
       <div
         style={{
-          padding: "48px clamp(20px, 6%, 72px) 64px",
+          padding: 24,
           display: "flex",
           flexDirection: "column",
-          gap: 44,
+          gap: 24,
         }}
       >
         <header style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -97,7 +97,7 @@ function BlockView({ b }: { b: Block }) {
           listStyle: "none",
           display: "flex",
           flexDirection: "column",
-          gap: 10,
+          gap: 8,
           fontSize: body,
           lineHeight: 1.55,
           color: muted,
@@ -116,7 +116,7 @@ function BlockView({ b }: { b: Block }) {
     return (
       <aside
         aria-label={b.callout}
-        style={{ background: soft, borderRadius: 12, padding: 20, display: "flex", flexDirection: "column", gap: 8 }}
+        style={{ background: soft, borderRadius: 12, padding: 16, display: "flex", flexDirection: "column", gap: 8 }}
       >
         <span style={{ fontSize: 13, fontWeight: 500, color: meta }}>{b.callout}</span>
         <span style={{ fontSize: "clamp(17px, 1.4vw, 20px)", fontWeight: 700, letterSpacing: "-0.01em", lineHeight: 1.35 }}>{b.title}</span>
@@ -127,7 +127,7 @@ function BlockView({ b }: { b: Block }) {
   if ("figure" in b) return <FigureView f={b.figure} />;
   if ("preview" in b) {
     return (
-      <figure style={{ margin: "8px 0", display: "flex", flexDirection: "column", gap: 10 }}>
+      <figure style={{ margin: "8px 0", display: "flex", flexDirection: "column", gap: 8 }}>
         <div role="img" aria-label={b.alt} style={{ borderRadius: 10, overflow: "hidden" }}>
           <CaseStudyPreview kind={b.preview} aspect="16 / 9" sizes="(max-width: 1580px) 100vw, 1300px" fullScroll />
         </div>
@@ -150,7 +150,7 @@ function BlockView({ b }: { b: Block }) {
                     fontSize: 11,
                     fontWeight: 500,
                     color: meta,
-                    padding: "0 0 10px",
+                    padding: "0 0 8px",
                     paddingLeft: i === 0 ? 0 : 16,
                     borderBottom: "1px solid var(--line)",
                   }}
@@ -194,7 +194,7 @@ function BlockView({ b }: { b: Block }) {
   }
   if ("quote" in b) {
     return (
-      <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 10, paddingLeft: 16, borderLeft: "2px solid var(--line)" }}>
+      <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 8, paddingLeft: 16, borderLeft: "2px solid var(--line)" }}>
         <blockquote style={{ margin: 0, fontSize: "clamp(20px, 1.9vw, 26px)", lineHeight: 1.4, fontWeight: 500, letterSpacing: "-0.01em" }}>
           &ldquo;{b.quote.text}&rdquo;
         </blockquote>
@@ -211,7 +211,7 @@ function FigureView({ f }: { f: Figure }) {
   const cols = f.layout === "stack" ? 1 : f.layout === "pair" ? 2 : 3;
   const sizes = cols === 1 ? "(max-width: 1580px) 100vw, 1300px" : cols === 2 ? "(max-width: 1580px) 50vw, 650px" : "(max-width: 560px) 100vw, 430px";
   return (
-    <figure style={{ margin: "8px 0", display: "flex", flexDirection: "column", gap: 10, maxWidth: f.maxWidth }}>
+    <figure style={{ margin: "8px 0", display: "flex", flexDirection: "column", gap: 8, maxWidth: f.maxWidth }}>
       <div className={`fig-grid ${f.layout}`}>
         {f.items.map((it, i) => (
           <div key={i} style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>

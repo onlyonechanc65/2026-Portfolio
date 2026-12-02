@@ -115,25 +115,6 @@ a {
   min-width: 0;
 }
 
-.masonry {
-  column-count: 4;
-  column-gap: 10px;
-}
-.m-item {
-  break-inside: avoid;
-  margin: 0 0 10px 0;
-}
-
-@media (min-width: 1600px) {
-  .masonry {
-    column-count: 5;
-  }
-}
-@media (max-width: 1279px) {
-  .masonry {
-    column-count: 3;
-  }
-}
 @media (max-width: 1023px) {
   .side {
     flex: 1 1 100%;
@@ -142,11 +123,6 @@ a {
   }
   .side > .span-all {
     grid-column: 1 / -1;
-  }
-}
-@media (max-width: 767px) {
-  .masonry {
-    column-count: 2;
   }
 }
 @media (max-width: 599px) {
@@ -158,6 +134,7 @@ a {
     flex-direction: column;
     flex-wrap: nowrap !important;
     align-items: stretch !important;
+    gap: 8px !important;
   }
   .shell > .side,
   .shell > .main {
@@ -183,7 +160,6 @@ a {
   }
 }
 
-/* Label above the visual-work part of the wall */
 /* Photo gallery in the sidebar: portrait beside the wall, wide when it spans the tablet grid */
 .gallery-card {
   aspect-ratio: 4 / 5;
@@ -193,10 +169,71 @@ a {
     aspect-ratio: 16 / 9;
   }
 }
-@media (max-width: 479px) {
-  .masonry {
-    column-count: 1;
+
+/* ---------- Bento wall ----------
+   Sized by the wall's own width (container queries), not the viewport.
+   Row heights follow the column width so each piece keeps close to its
+   own shape; .bento-fit cover-fits the media into its cell. */
+.bento-wrap {
+  container-type: inline-size;
+}
+.bento {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bento-cell {
+  min-width: 0;
+  display: flex;
+}
+.bento-media {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  aspect-ratio: var(--r);
+}
+.bento-fit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100cqw, calc(100cqh * var(--r)));
+}
+
+/* 2 columns: Armis wide, LinkedIn + Aerotek, T. Rowe Price + Colby */
+@container (min-width: 440px) {
+  .bento {
+    --c: calc((100cqw - 8px) / 2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "armis armis"
+      "linkedin aerotek"
+      "trowe colby";
+    grid-template-rows: calc(var(--c) * 0.92 + 68px) calc(var(--c) * 1.05 + 68px) calc(var(--c) * 0.58 + 68px);
   }
+  .bento-media {
+    flex: 1 1 0;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
+/* 4 columns: Armis and T. Rowe Price wide on top; LinkedIn, Aerotek and a wide Colby below */
+@container (min-width: 880px) {
+  .bento {
+    --c: calc((100cqw - 24px) / 4);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "armis armis trowe trowe"
+      "linkedin aerotek colby colby";
+    grid-template-rows: calc(var(--c) * 0.94 + 68px) calc(var(--c) * 1.12 + 68px);
+  }
+}
+@container (min-width: 440px) {
+  .b-armis-launch { grid-area: armis; }
+  .b-t-rowe-price-headers { grid-area: trowe; }
+  .b-linkedin-partner-content { grid-area: linkedin; }
+  .b-aerotek { grid-area: aerotek; }
+  .b-colby-solar { grid-area: colby; }
 }
 
 /* ---------- Lightbox ---------- */
@@ -307,12 +344,12 @@ a {
 }
 .pv-tag {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
+  left: 8px;
+  bottom: 8px;
   z-index: 3;
   background: rgba(0, 0, 0, 0.7);
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 4px 8px;
   font-size: 11px;
   font-weight: 500;
   color: var(--text);
@@ -451,7 +488,7 @@ a {
 .cs-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 .cs-section-head {
   display: flex;
@@ -461,7 +498,7 @@ a {
 .cs-section-body {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   min-width: 0;
 }
 .cs-section-body p,
@@ -480,7 +517,7 @@ a {
 /* Meta and impact tiles: 4 across on wide frames, 2 across otherwise (never 3 + 1) */
 .cs-tiles {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (min-width: 1100px) {
@@ -508,11 +545,11 @@ a {
 @media (min-width: 1024px) {
   .cs-section {
     grid-template-columns: 180px minmax(0, 1fr);
-    gap: 48px;
+    gap: 24px;
   }
   .cs-section-head {
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     position: sticky;
     top: 24px;
     align-self: start;
@@ -522,7 +559,7 @@ a {
 /* ---------- Case-study figures ---------- */
 .fig-grid {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   align-items: start;
 }
 .fig-grid.pair {
