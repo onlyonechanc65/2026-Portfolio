@@ -590,7 +590,7 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
           sizes="(max-width: 479px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 30vw, 22vw"
         />
       ) : w.video ? (
-        <LoopVideo src={w.video.src} poster={w.video.poster} hoverPlay />
+        <LoopVideo src={w.video.src} poster={w.video.poster} />
       ) : w.compare ? (
         <BeforeAfter before={w.compare.before} after={w.compare.after} delay={beforeAfterDelay(w.id)} />
       ) : (
