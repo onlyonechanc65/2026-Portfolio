@@ -303,57 +303,30 @@ export function CrmEventsPreview({ still }: { still: Img }) {
   );
 }
 
-/* A crossfading slideshow for a wall card. With a mouse it plays while the
-   card is hovered or focused and returns to the first frame on leave; on touch
-   it plays while on screen. Reduced motion keeps the first frame. */
+/* A crossfading slideshow for a wall card. Plays on its own while on screen
+   and pauses off screen or in a background tab. Reduced motion keeps the first frame. */
 export function Slideshow({ slides, sizes }: { slides: Img[]; sizes: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const steps = useRef(0);
   const n = slides.length;
 
   useEffect(() => {
     const el = ref.current;
     if (!el || n < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const card = el.closest(".card-hover") as HTMLElement | null;
-    if (mouse && card) {
-      const on = () => setPlaying(true);
-      const off = () => {
-        setPlaying(false);
-        setI(0);
-      };
-      card.addEventListener("mouseenter", on);
-      card.addEventListener("mouseleave", off);
-      card.addEventListener("focusin", on);
-      card.addEventListener("focusout", off);
-      return () => {
-        card.removeEventListener("mouseenter", on);
-        card.removeEventListener("mouseleave", off);
-        card.removeEventListener("focusin", on);
-        card.removeEventListener("focusout", off);
-      };
-    }
     const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { threshold: 0.5 });
     io.observe(el);
     return () => io.disconnect();
   }, [n]);
 
   useEffect(() => {
-    if (!playing) {
-      steps.current = 0;
-      return;
-    }
-    // The first step comes quickly so a hover shows motion right away
-    const id = setTimeout(() => {
-      if (document.hidden) return;
-      steps.current += 1;
-      setI((x) => (x + 1) % n);
-    }, steps.current === 0 ? 600 : 1800);
-    return () => clearTimeout(id);
-  }, [playing, i, n]);
+    if (!playing) return;
+    const id = setInterval(() => {
+      if (!document.hidden) setI((x) => (x + 1) % n);
+    }, 2400);
+    return () => clearInterval(id);
+  }, [playing, n]);
 
   const first = slides[0];
   return (
