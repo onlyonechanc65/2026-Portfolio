@@ -15,7 +15,7 @@ import {
   type VisualWork,
 } from "@/lib/content";
 import { Media } from "./Media";
-import { BeforeAfter, CaseStudyPreview, CrmEventsPreview, LoopVideo } from "./Previews";
+import { BeforeAfter, CaseStudyPreview, CrmEventsPreview, LoopVideo, Slideshow } from "./Previews";
 
 /* Stagger the before/after tiles so they don't flip in unison */
 const beforeAfterDelay = (id: string) =>
@@ -582,6 +582,11 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
     >
       {w.animated === "crm-events" && w.image ? (
         <CrmEventsPreview still={w.image} />
+      ) : w.slideshow?.length ? (
+        <Slideshow
+          slides={w.slideshow}
+          sizes="(max-width: 479px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 30vw, 22vw"
+        />
       ) : w.video ? (
         <LoopVideo src={w.video.src} poster={w.video.poster} hoverPlay />
       ) : w.compare ? (
@@ -610,6 +615,7 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
 function workRatio(w: VisualWork) {
   const caption = w.captioned || w.result ? 0.24 : 0;
   if (w.video) return w.video.poster.height / w.video.poster.width + caption;
+  if (w.slideshow?.length) return w.slideshow[0].height / w.slideshow[0].width + caption;
   if (w.compare) return w.compare.after.height / w.compare.after.width + caption;
   if (w.image) return w.image.height / w.image.width + caption;
   return w.placeholderHeight / 260 + caption;

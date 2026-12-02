@@ -302,3 +302,88 @@ export function CrmEventsPreview({ still }: { still: Img }) {
     </div>
   );
 }
+
+/* A crossfading slideshow for a wall card. With a mouse it plays while the
+   card is hovered or focused and returns to the first frame on leave; on touch
+   it plays while on screen. Reduced motion keeps the first frame. */
+export function Slideshow({ slides, sizes }: { slides: Img[]; sizes: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const steps = useRef(0);
+  const n = slides.length;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || n < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const card = el.closest(".card-hover") as HTMLElement | null;
+    if (mouse && card) {
+      const on = () => setPlaying(true);
+      const off = () => {
+        setPlaying(false);
+        setI(0);
+      };
+      card.addEventListener("mouseenter", on);
+      card.addEventListener("mouseleave", off);
+      card.addEventListener("focusin", on);
+      card.addEventListener("focusout", off);
+      return () => {
+        card.removeEventListener("mouseenter", on);
+        card.removeEventListener("mouseleave", off);
+        card.removeEventListener("focusin", on);
+        card.removeEventListener("focusout", off);
+      };
+    }
+    const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [n]);
+
+  useEffect(() => {
+    if (!playing) {
+      steps.current = 0;
+      return;
+    }
+    // The first step comes quickly so a hover shows motion right away
+    const id = setTimeout(() => {
+      if (document.hidden) return;
+      steps.current += 1;
+      setI((x) => (x + 1) % n);
+    }, steps.current === 0 ? 600 : 1800);
+    return () => clearTimeout(id);
+  }, [playing, i, n]);
+
+  const first = slides[0];
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      style={{ position: "relative", width: "100%", aspectRatio: `${first.width} / ${first.height}`, background: "var(--ph)", overflow: "hidden" }}
+    >
+      {slides.map((sl, k) => (
+        <Image
+          key={sl.src}
+          src={sl.src}
+          alt=""
+          fill
+          sizes={sizes}
+          placeholder={k === 0 && sl.blurDataURL ? "blur" : "empty"}
+          blurDataURL={k === 0 ? sl.blurDataURL : undefined}
+          className="slide-frame"
+          style={{ objectFit: "cover", opacity: k === i ? 1 : 0 }}
+        />
+      ))}
+      <div style={{ position: "absolute", right: 10, bottom: 10, display: "flex", gap: 4 }}>
+        {slides.map((sl, k) => (
+          <span
+            key={sl.src}
+            className="slide-dot"
+            style={{ width: 5, height: 5, borderRadius: 999, background: "var(--text)", opacity: k === i ? 0.9 : 0.35 }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

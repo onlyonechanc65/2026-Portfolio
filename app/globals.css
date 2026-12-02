@@ -751,3 +751,17 @@ html[data-keyboard] .frame:focus-visible {
     display: none;
   }
 }
+
+/* Wall card slideshow: calm crossfade between frames */
+.slide-frame {
+  transition: opacity 0.5s ease-out;
+}
+.slide-dot {
+  transition: opacity 0.3s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-frame,
+  .slide-dot {
+    transition: none;
+  }
+}

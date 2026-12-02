@@ -78,6 +78,8 @@ export type VisualWork = {
   video?: { src: string; poster: Img };
   /** A custom animated thumbnail on the wall card (the image stays the still and reduced-motion fallback) */
   animated?: "crm-events";
+  /** Wall card crossfades through these (the first is the still and reduced-motion frame) */
+  slideshow?: Img[];
   /** Animated before/after on the wall card; both shown side by side in the lightbox */
   compare?: { before: Img; after: Img };
 };

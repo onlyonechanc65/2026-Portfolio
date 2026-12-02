@@ -125,6 +125,11 @@ export const projects: VisualWork[] = [
     captioned: true,
     placeholderHeight: 0,
     result: "Residential launch sold $230K in its first 30 days",
+    slideshow: [
+      img("colby-solar/01", "Colby Solar business cards and a wall-mounted sign with the purple house-and-sun logo."),
+      img("colby-solar/03", "A purple Colby Solar van wrap with the logo and a Need a quote? call to action."),
+      img("colby-solar/04", "Colby Solar logo on a purple T-shirt and a glossy purple mailer bag."),
+    ],
     image: img(
       "colby-solar/01",
       "Colby Solar business cards and a wall-mounted sign with the purple house-and-sun logo."
