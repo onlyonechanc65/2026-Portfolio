@@ -156,12 +156,6 @@ export const IMG = {
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoMAAcAA4BaJagCdADZoCgfAAD+hB7bWxAvnexPfKe7OHitv8/12V40VZcGOsKUd0tUf1X4mnjTfiQJg83+14ByCELyy9H1NjAxQAAA"
   },
-  "armis/landing": {
-    "src": "/work/armis/landing.webp",
-    "width": 1920,
-    "height": 1440,
-    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAgCdASoMAAkAA4BaJaACdAEQUOxEBtUAAP7vW7fgnwu0SjKtQqrFnilszY2oPgs7HXZ591xc0srQAAA="
-  },
   "armis/poster": {
     "src": "/work/armis/poster.webp",
     "width": 1280,

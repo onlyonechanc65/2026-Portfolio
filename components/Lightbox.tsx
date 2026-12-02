@@ -301,6 +301,16 @@ function VisualDetail({ item }: { item: Exclude<LightboxItem, { kind: "case" }> 
         ? carousel.slides.flatMap((s) => (s.image ? [s.image] : []))
         : photoStack.photos.map((ph) => ph.img);
 
+  // A project with an animation: description and impact, then the animation as its screen
+  if (item.kind === "work" && item.w.video) {
+    return (
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        {item.w.summary && <Summary s={item.w.summary} />}
+        <LoopVideo src={item.w.video.src} poster={item.w.video.poster} />
+      </div>
+    );
+  }
+
   const fitOne = imgs.length === 1 && !(item.kind === "work" && item.w.summary) && imgs[0].height > imgs[0].width;
   if (fitOne) {
     const im = imgs[0];
@@ -318,8 +328,6 @@ function VisualDetail({ item }: { item: Exclude<LightboxItem, { kind: "case" }> 
   if (imgs.length) {
     return (
       <div style={{ display: "flex", flexDirection: "column" }}>
-        {/* A project with an animation shows it first, so the motion is the first thing you see */}
-        {item.kind === "work" && item.w.video && <LoopVideo src={item.w.video.src} poster={item.w.video.poster} />}
         {item.kind === "work" && item.w.summary && <Summary s={item.w.summary} />}
         {imgs.map((img) => (
           <Media key={img.src} img={img} label="" sizes="(max-width: 1580px) 100vw, 1440px" />
