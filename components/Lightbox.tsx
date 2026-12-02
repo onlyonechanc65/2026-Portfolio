@@ -170,7 +170,7 @@ export function Lightbox({
         <span style={{ fontSize: 12, color: "rgba(232,220,214,0.6)" }}>
           {sub}
           {position && !single && (
-            <span style={{ fontVariantNumeric: "tabular-nums" }}>
+            <span className="lb-pos" style={{ fontVariantNumeric: "tabular-nums" }}>
               {"  ·  "}
               {position.index} of {position.total}
             </span>

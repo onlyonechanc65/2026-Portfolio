@@ -57,7 +57,6 @@ export type CaseStudy = {
   heroVideo?: { src: string; poster: Img };
   meta: { label: string; value: string }[];
   sections: { title: string; blocks: Block[]; placeholderImage?: boolean }[];
-  impact: { metric: string; label: string }[];
 };
 
 export type VisualWork = {
@@ -174,11 +173,6 @@ const placeholderCase = (num: string): CaseStudy => ({
     },
     { title: "Solution", blocks: [{ p: "[The shipped design and the key decisions behind it.]" }], placeholderImage: true },
     { title: "Impact", blocks: [{ p: "[Results after launch, and what you would do next.]" }] },
-  ],
-  impact: [
-    { metric: "[Metric]", label: "[What it measured]" },
-    { metric: "[Metric]", label: "[What it measured]" },
-    { metric: "[Metric]", label: "[What it measured]" },
   ],
 });
 

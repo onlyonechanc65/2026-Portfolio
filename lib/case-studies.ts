@@ -213,12 +213,6 @@ export const partnerPortal: CaseStudy = {
       ],
     },
   ],
-  impact: [
-    { metric: "3 → 1", label: "Clicks for timecards and deal registration, 10,500 sessions a quarter" },
-    { metric: "7 → 4", label: "Top-level sections, organized around partner intent" },
-    { metric: "2,700", label: "Partners on the shipped redesign" },
-    { metric: "30", label: "Stakeholders across 13 teams aligned on the work" },
-  ],
 };
 
 /* =====================================================================
@@ -410,11 +404,5 @@ export const imageBuilder: CaseStudy = {
         },
       ],
     },
-  ],
-  impact: [
-    { metric: "~90%", label: "Fewer thumbnail requests: 7 received vs. about 67 expected in four months" },
-    { metric: "3 min", label: "Per thumbnail, down from 25 minutes in Photoshop" },
-    { metric: "267", label: "Images made by 133 people since June" },
-    { metric: "65-125 hrs", label: "Design time saved since launch" },
   ],
 };

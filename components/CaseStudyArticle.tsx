@@ -55,14 +55,15 @@ export function CaseStudyArticle({ cs, headingId }: { cs: CaseStudy; headingId?:
           ))}
         </dl>
 
-        <Impact items={cs.impact} />
-
-        {cs.sections.map((s, i) => (
+        {/* Impact leads, right under the summary; the rest of the story follows, numbered */}
+        {[...cs.sections.filter((s) => s.title === "Impact"), ...cs.sections.filter((s) => s.title !== "Impact")].map((s, i, all) => (
           <section key={s.title} className="cs-section">
             <div className="cs-section-head">
-              <span style={{ fontSize: 13, fontWeight: 500, color: meta, fontVariantNumeric: "tabular-nums" }}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              {s.title !== "Impact" && (
+                <span style={{ fontSize: 13, fontWeight: 500, color: meta, fontVariantNumeric: "tabular-nums" }}>
+                  {String(i + 1 - all.filter((x) => x.title === "Impact").length).padStart(2, "0")}
+                </span>
+              )}
               <h3 style={{ margin: 0, fontSize: "clamp(24px, 2.2vw, 30px)", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.15 }}>{s.title}</h3>
             </div>
             <div className="cs-section-body">
@@ -75,21 +76,6 @@ export function CaseStudyArticle({ cs, headingId }: { cs: CaseStudy; headingId?:
         ))}
       </div>
     </article>
-  );
-}
-
-function Impact({ items }: { items: CaseStudy["impact"] }) {
-  return (
-    <div className="cs-tiles">
-      {items.map((k, i) => (
-        <div key={i} style={{ background: soft, borderRadius: 12, padding: 20, display: "flex", flexDirection: "column", gap: 8 }}>
-          <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: "-0.02em", color: "var(--text)", lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>
-            {k.metric}
-          </span>
-          <span style={{ fontSize: 14, lineHeight: 1.45, color: muted, textWrap: "balance" }}>{k.label}</span>
-        </div>
-      ))}
-    </div>
   );
 }
 
