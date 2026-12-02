@@ -57,3 +57,4 @@ Read `CLAUDE.md` first (design brief). This file records what's built and what's
 - Commits: author Chanc Baylor <onlyonechanc@gmail.com>, committer left as the environment default (Claude <noreply@anthropic.com>) so the signature shows Verified. Use `git -c author... ` or `--author="Chanc Baylor <onlyonechanc@gmail.com>"`; never override the committer. Push to `main` deploys. Always `git fetch` and rebase first; another chat may push too.
 - Don't commit `.impeccable/` (local critique snapshots).
 - Case cards keep "Product designer" / "Sole designer" (Chanc chose not to add Senior). Image Builder uses 25 → 3 minutes everywhere.
+- Dec 2: profile intro trimmed to its first sentence; bullets reordered (drop-off, 30+ experiences for a B2B partner portal in 2 years, time-to-publish using Claude). Next.js pinned to 16.4.6 (16.4.2 failed the build on a security advisory).

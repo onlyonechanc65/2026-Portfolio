@@ -426,13 +426,13 @@ function ProfileCard({ ref }: { ref: React.Ref<HTMLElement> }) {
   const strong = { color: "var(--text)" };
   const bullets = [
     <>
-      <span style={strong}>30+ experiences shipped</span> for a portal with <span style={strong}>1.1M+ annual visits</span>
-    </>,
-    <>
       Onboarding drop-off cut by <span style={strong}>35%</span>
     </>,
     <>
-      Time-to-publish cut from two weeks <span style={{ whiteSpace: "nowrap" }}>to <span style={strong}>3-4 days</span></span>
+      <span style={strong}>30+ experiences shipped</span> for a B2B partner portal <span style={{ whiteSpace: "nowrap" }}>in <span style={strong}>2 years</span></span>
+    </>,
+    <>
+      Time-to-publish cut from two weeks to <span style={{ ...strong, whiteSpace: "nowrap" }}>3-4 days</span> <span style={{ whiteSpace: "nowrap" }}>using Claude</span>
     </>,
   ];
 
