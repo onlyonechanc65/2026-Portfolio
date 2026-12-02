@@ -542,7 +542,9 @@ function CaseCard({ cs, onClick }: { cs: CaseStudy; onClick: (e: MouseEvent<HTML
       aria-label={`Read case study ${cs.num}: ${cs.title}. ${cs.role}, ${cs.outcome}`}
       style={{ ...cardBase, overflow: "hidden", display: "block", textDecoration: "none", color: "inherit" }}
     >
-      {cs.preview ? (
+      {cs.cardSlides?.length ? (
+        <Slideshow slides={cs.cardSlides} aspect="16 / 10" priority sizes="(max-width: 1023px) 100vw, 40vw" />
+      ) : cs.preview ? (
         <CaseStudyPreview kind={cs.preview} priority />
       ) : (
         <Media img={cs.hero} label="[CASE STUDY HERO IMAGE]" aspect="16 / 10" cover priority sizes="(max-width: 1023px) 100vw, 40vw" />

@@ -55,6 +55,8 @@ export type CaseStudy = {
   preview?: "portal" | "builder";
   /** Looping video that replaces the animated preview at the top of the case study (the card keeps the preview) */
   heroVideo?: { src: string; poster: Img };
+  /** Card thumbnail crossfades through these in place of the animated preview */
+  cardSlides?: Img[];
   meta: { label: string; value: string }[];
   sections: { title: string; blocks: Block[]; placeholderImage?: boolean }[];
 };

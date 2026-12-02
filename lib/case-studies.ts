@@ -218,6 +218,16 @@ export const imageBuilder: CaseStudy = {
   outcome: "Thumbnail requests down about 90%",
   product: "Self-serve image tool",
   preview: "builder",
+  cardSlides: [
+    img("image-builder/made/brazil-first-look", "Partner image made with the builder: Get your first look at the Brazil release."),
+    img("image-builder/made/brazil-explore", "Partner image made with the builder: There's a lot to explore in Brazil."),
+    img("image-builder/made/cis-deadline", "Partner image made with the builder: You have 24 days to complete the free CIS - Data Foundations exam."),
+    img("image-builder/made/exclusive-networks", "Partner image made with the builder: Exclusive Networks is live in EMEA."),
+    img("image-builder/made/opportunity", "Partner image made with the builder: The opportunity is larger than you think."),
+    img("image-builder/made/expertise", "Partner image made with the builder: Stand out with expertise and IP."),
+    img("image-builder/made/architect", "Partner image made with the builder: From implementor to architect."),
+    img("image-builder/made/generic-pitches", "Partner image made with the builder: Generic pitches don't win transformational deals."),
+  ],
   hero: img(
     "image-builder/tool",
     "The Partner Comms Image Builder: a content panel with mode tabs, logo, title color, title and subtitle fields beside a live 1920 by 1080 preview."

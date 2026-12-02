@@ -305,7 +305,18 @@ export function CrmEventsPreview({ still }: { still: Img }) {
 
 /* A crossfading slideshow for a wall card. Plays on its own while on screen
    and pauses off screen or in a background tab. Reduced motion keeps the first frame. */
-export function Slideshow({ slides, sizes }: { slides: Img[]; sizes: string }) {
+export function Slideshow({
+  slides,
+  sizes,
+  aspect,
+  priority = false,
+}: {
+  slides: Img[];
+  sizes: string;
+  /** Frame shape; when it differs from the slides, each slide is shown whole over a blurred copy of itself */
+  aspect?: string;
+  priority?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -333,21 +344,38 @@ export function Slideshow({ slides, sizes }: { slides: Img[]; sizes: string }) {
     <div
       ref={ref}
       aria-hidden="true"
-      style={{ position: "relative", width: "100%", aspectRatio: `${first.width} / ${first.height}`, background: "var(--ph)", overflow: "hidden" }}
+      style={{ position: "relative", width: "100%", aspectRatio: aspect ?? `${first.width} / ${first.height}`, background: "var(--ph)", overflow: "hidden" }}
     >
-      {slides.map((sl, k) => (
-        <Image
-          key={sl.src}
-          src={sl.src}
-          alt=""
-          fill
-          sizes={sizes}
-          placeholder={k === 0 && sl.blurDataURL ? "blur" : "empty"}
-          blurDataURL={k === 0 ? sl.blurDataURL : undefined}
-          className="slide-frame"
-          style={{ objectFit: "cover", opacity: k === i ? 1 : 0 }}
-        />
-      ))}
+      {slides.map((sl, k) =>
+        aspect ? (
+          <div key={sl.src} className="slide-frame" style={{ position: "absolute", inset: 0, opacity: k === i ? 1 : 0 }}>
+            <Image src={sl.src} alt="" fill sizes="40px" style={{ objectFit: "cover", filter: "blur(24px) brightness(0.55)", transform: "scale(1.15)" }} />
+            <Image
+              src={sl.src}
+              alt=""
+              fill
+              sizes={sizes}
+              priority={priority && k === 0}
+              placeholder={k === 0 && sl.blurDataURL ? "blur" : "empty"}
+              blurDataURL={k === 0 ? sl.blurDataURL : undefined}
+              style={{ objectFit: "contain" }}
+            />
+          </div>
+        ) : (
+          <Image
+            key={sl.src}
+            src={sl.src}
+            alt=""
+            fill
+            sizes={sizes}
+            priority={priority && k === 0}
+            placeholder={k === 0 && sl.blurDataURL ? "blur" : "empty"}
+            blurDataURL={k === 0 ? sl.blurDataURL : undefined}
+            className="slide-frame"
+            style={{ objectFit: "cover", opacity: k === i ? 1 : 0 }}
+          />
+        )
+      )}
       <div style={{ position: "absolute", right: 10, bottom: 10, display: "flex", gap: 4 }}>
         {slides.map((sl, k) => (
           <span
