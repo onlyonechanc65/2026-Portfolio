@@ -587,6 +587,7 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
       ) : w.slideshow?.length ? (
         <Slideshow
           slides={w.slideshow}
+          phase={0.5}
           sizes="(max-width: 479px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 30vw, 22vw"
         />
       ) : w.video ? (

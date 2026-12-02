@@ -63,3 +63,4 @@ Read `CLAUDE.md` first (design brief). This file records what's built and what's
 - Dec 2: Colby Solar wall card is a crossfading slideshow (`slideshow` field, `Slideshow` in Previews.tsx): signage/cards, van, shirt/mailer. Plays on its own while on screen (every 2.4s), pauses off screen; first frame for reduced motion.
 - Dec 2: Image Builder case card is a slideshow of the 8 images made with the tool (`cardSlides` on the case study). Frame stays 16:10 to match the portal card; each slide shows whole over a blurred copy. The case study page header is unchanged.
 - Dec 2: Armis wall card video now autoplays while on screen (no hover needed). LinkedIn CRM animation also plays by default now; no card on the wall is hover-gated.
+- Dec 2: slideshows share one 2.4s clock with a `phase` prop (Image Builder 0, Colby 0.5), so they change alternately, never together.

@@ -310,12 +310,15 @@ export function Slideshow({
   sizes,
   aspect,
   priority = false,
+  phase = 0,
 }: {
   slides: Img[];
   sizes: string;
   /** Frame shape; when it differs from the slides, each slide is shown whole over a blurred copy of itself */
   aspect?: string;
   priority?: boolean;
+  /** Where in the shared beat this slideshow changes, 0 to 1, so two slideshows never change together */
+  phase?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
@@ -333,11 +336,23 @@ export function Slideshow({
 
   useEffect(() => {
     if (!playing) return;
-    const id = setInterval(() => {
+    // Every slideshow keeps time on one shared clock, so their phases stay apart
+    // however late each one starts playing
+    const beat = 2400;
+    const step = () => {
       if (!document.hidden) setI((x) => (x + 1) % n);
-    }, 2400);
-    return () => clearInterval(id);
-  }, [playing, n]);
+    };
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const wait = (((phase * beat - Date.now()) % beat) + beat) % beat || beat;
+    const timeout = setTimeout(() => {
+      step();
+      interval = setInterval(step, beat);
+    }, wait);
+    return () => {
+      clearTimeout(timeout);
+      if (interval) clearInterval(interval);
+    };
+  }, [playing, n, phase]);
 
   const first = slides[0];
   return (
