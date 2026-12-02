@@ -149,14 +149,6 @@ export const partnerPortal: CaseStudy = {
       ],
     },
     {
-      title: "My role",
-      blocks: [
-        {
-          p: "I owned the IA proposal and the end-to-end homepage design across desktop, tablet and mobile. I worked with a staff UX researcher, an engineer, our creative director and the director of partner engagement, and presented the work to 30 stakeholders across 13 teams.",
-        },
-      ],
-    },
-    {
       title: "Process",
       blocks: [
         { h: "One navigation instead of two" },
@@ -337,14 +329,6 @@ export const imageBuilder: CaseStudy = {
             caption:
               "The shipped tool is a single HTML file with fonts, icons and libraries embedded, so it runs from SharePoint with nothing to install. Three content modes, three formats, JPG export.",
           },
-        },
-      ],
-    },
-    {
-      title: "My role",
-      blocks: [
-        {
-          p: "I was the sole designer and builder: request audit, information architecture, interaction and visual design, front-end build and rollout. Claude handled implementation under my direction. Six reviewers across creative direction, program management, UX and copy reviewed the build.",
         },
       ],
     },
