@@ -576,7 +576,7 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
   return (
     <button
       className="reset card-hover"
-      aria-label={`Open project: ${w.title}, ${w.type}${w.result ? `. ${w.result}` : ""}${w.compare ? ". Before and after" : ""}`}
+      aria-label={`Open project: ${w.title}, ${w.type}${w.compare ? ". Before and after" : ""}`}
       onClick={onClick}
       style={{ ...cardBase, overflow: "hidden" }}
     >
@@ -597,15 +597,6 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
       {(w.captioned || w.result) && (
         <div style={{ padding: "12px 16px 16px", display: "flex", flexDirection: "column", gap: 4 }}>
           <span style={{ fontSize: 13, fontWeight: 500 }}>{w.title}</span>
-          {w.result && (
-            <span style={{ display: "flex", gap: 8, fontSize: 12, lineHeight: 1.4, fontWeight: 500 }}>
-              <span
-                aria-hidden="true"
-                style={{ flexShrink: 0, width: 5, height: 5, marginTop: 6, borderRadius: 999, background: "var(--accent)" }}
-              />
-              {w.result}
-            </span>
-          )}
           <span style={{ fontSize: 11, color: meta }}>{w.type}</span>
         </div>
       )}
@@ -617,7 +608,7 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
 
 /** Approximate height / width of a wall card, used to balance the columns. */
 function workRatio(w: VisualWork) {
-  const caption = w.captioned || w.result ? (w.result ? 0.34 : 0.24) : 0;
+  const caption = w.captioned || w.result ? 0.24 : 0;
   if (w.video) return w.video.poster.height / w.video.poster.width + caption;
   if (w.compare) return w.compare.after.height / w.compare.after.width + caption;
   if (w.image) return w.image.height / w.image.width + caption;

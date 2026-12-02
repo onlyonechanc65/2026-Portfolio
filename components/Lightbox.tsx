@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { carousel, photoStack, type CaseStudy, type VisualWork } from "@/lib/content";
 import { CaseStudyArticle } from "./CaseStudyArticle";
 import { Media } from "./Media";
+import { LoopVideo } from "./Previews";
 import { ChevronLeft, ChevronRight, Close } from "./Icons";
 
 export type LightboxItem =
@@ -224,17 +225,32 @@ function Summary({ s }: { s: NonNullable<VisualWork["summary"]> }) {
     <div style={{ padding: "32px clamp(20px, 6%, 56px)", display: "flex", flexDirection: "column", gap: 16 }}>
       <p style={p}>{s.about}</p>
       {s.did && <p style={p}>{s.did}</p>}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10, marginTop: 8 }}>
-        {s.results.map((r) => (
-          <div
-            key={r}
-            style={{ background: "rgba(232,220,214,0.05)", borderRadius: 12, padding: "16px 20px", display: "flex", flexDirection: "column", gap: 8 }}
+      {s.results.length > 0 && (
+        <section style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 16 }}>
+          <h3 style={{ margin: 0, fontSize: "clamp(22px, 2vw, 26px)", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.15 }}>Impact</h3>
+          <ul
+            style={{
+              margin: 0,
+              padding: 0,
+              listStyle: "none",
+              display: "flex",
+              flexDirection: "column",
+              gap: 10,
+              maxWidth: "34em",
+              fontSize: "clamp(16px, 1.25vw, 18px)",
+              lineHeight: 1.55,
+              color: "var(--text-muted)",
+            }}
           >
-            <span style={{ fontSize: 12, fontWeight: 500, color: metaColor }}>Result</span>
-            <span style={{ fontSize: "clamp(16px, 1.3vw, 19px)", fontWeight: 700, lineHeight: 1.35, textWrap: "balance" }}>{r}</span>
-          </div>
-        ))}
-      </div>
+            {s.results.map((r) => (
+              <li key={r} style={{ display: "flex", gap: 12 }}>
+                <span aria-hidden="true" style={{ flexShrink: 0, width: 4, height: 4, marginTop: 12, borderRadius: 999, background: "var(--text)" }} />
+                <span style={{ textWrap: "pretty" }}>{r}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
@@ -302,6 +318,8 @@ function VisualDetail({ item }: { item: Exclude<LightboxItem, { kind: "case" }> 
   if (imgs.length) {
     return (
       <div style={{ display: "flex", flexDirection: "column" }}>
+        {/* A project with an animation shows it first, so the motion is the first thing you see */}
+        {item.kind === "work" && item.w.video && <LoopVideo src={item.w.video.src} poster={item.w.video.poster} />}
         {item.kind === "work" && item.w.summary && <Summary s={item.w.summary} />}
         {imgs.map((img) => (
           <Media key={img.src} img={img} label="" sizes="(max-width: 1580px) 100vw, 1440px" />
