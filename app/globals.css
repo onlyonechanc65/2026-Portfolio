@@ -691,17 +691,6 @@ html[data-keyboard] .frame:focus-visible {
 .crm-in .crm-track {
   animation-play-state: running;
 }
-/* On mouse devices the photo rows rest until the card is hovered or focused,
-   so only one or two things move on the wall at a time */
-@media (hover: hover) and (pointer: fine) {
-  .crm-in .crm-track {
-    animation-play-state: paused;
-  }
-  .card-hover:hover .crm-in .crm-track,
-  .card-hover:focus-visible .crm-in .crm-track {
-    animation-play-state: running;
-  }
-}
 .crm-left {
   animation-name: crmLeft;
 }

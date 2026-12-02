@@ -62,4 +62,4 @@ Read `CLAUDE.md` first (design brief). This file records what's built and what's
 - Dec 2: wall cards no longer show a result line (title + type only). Wall project details list results under an "Impact" heading after the description, then the screens. Armis detail: description, Impact, then the hover animation as its only screen (static landing image removed).
 - Dec 2: Colby Solar wall card is a crossfading slideshow (`slideshow` field, `Slideshow` in Previews.tsx): signage/cards, van, shirt/mailer. Plays on its own while on screen (every 2.4s), pauses off screen; first frame for reduced motion.
 - Dec 2: Image Builder case card is a slideshow of the 8 images made with the tool (`cardSlides` on the case study). Frame stays 16:10 to match the portal card; each slide shows whole over a blurred copy. The case study page header is unchanged.
-- Dec 2: Armis wall card video now autoplays while on screen (no hover needed). LinkedIn CRM animation is still hover-to-play on mouse devices.
+- Dec 2: Armis wall card video now autoplays while on screen (no hover needed). LinkedIn CRM animation also plays by default now; no card on the wall is hover-gated.
