@@ -18,13 +18,13 @@ Design and build brief for my personal portfolio. Read this before making any de
 
 ### Approved profile copy (use exactly)
 - Name: Chanc Baylor
-- Title line: Senior UX Designer @ ServiceNow
-- Intro: "I design task-first enterprise experiences: portals, navigation and internal tools that save people time."
+- Title line: Senior UX Designer at ServiceNow
+- Intro: "I design task-first enterprise experiences, portals, navigation, and internal tools that get people to the right task fast."
 - Bullets:
   - Onboarding drop-off cut by 35%
   - 30+ experiences shipped for a B2B partner portal in 2 years
   - Time-to-publish cut from two weeks to 3-4 days using Claude
-- Closing line: "Research-led, from usability testing and behavioral analytics to design systems and high-fidelity prototypes."
+- Closing line: "Research-led, I use usability testing and behavioral analytics to shape IA, design systems, and high-fidelity prototypes."
 - LinkedIn icon button + orange email pill (baylorchanc@gmail.com) on **one line**
 - "Currently at" card: ServiceNow / Senior UX Designer / 2024 – Present
 

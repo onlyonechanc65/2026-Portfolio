@@ -450,7 +450,7 @@ function ProfileCard({ ref }: { ref: React.Ref<HTMLElement> }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em" }}>{profile.name}</h1>
         <p style={{ margin: 0, fontSize: 13, color: muted }}>
-          {profile.title} @{" "}
+          {profile.title} at{" "}
           <span style={{ color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3 }}>
             {profile.company}
           </span>

@@ -230,7 +230,7 @@ export const imageBuilder: CaseStudy = {
     "The Partner Comms Image Builder: a content panel with mode tabs, logo, title color, title and subtitle fields beside a live 1920 by 1080 preview."
   ),
   summary:
-    "A self-serve image tool that cut thumbnail design requests by about 90% and turned a 25-minute Photoshop task into a 3-minute one.",
+    "A self-serve image tool that cut thumbnail design requests by about 90% and turned a 25-minute Photoshop task into about 3 minutes.",
   meta: [
     { label: "Role", value: "Sole designer and builder" },
     { label: "Team", value: "Six reviewers: creative, program management, UX, copy" },

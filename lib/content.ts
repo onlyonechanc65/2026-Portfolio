@@ -92,9 +92,9 @@ export const profile = {
   company: "ServiceNow",
   photo: { ...IMG["photos/profile"], alt: "Chanc Baylor smiling in glasses and a white shirt" } as Img | undefined,
   intro:
-    "I design task-first enterprise experiences: portals, navigation and internal tools that save people time.",
+    "I design task-first enterprise experiences, portals, navigation, and internal tools that get people to the right task fast.",
   closing:
-    "Research-led, from usability testing and behavioral analytics to design systems and high-fidelity prototypes.",
+    "Research-led, I use usability testing and behavioral analytics to shape IA, design systems, and high-fidelity prototypes.",
   linkedin: "https://www.linkedin.com/in/cbaylor",
   email: "baylorchanc@gmail.com",
 };
@@ -123,7 +123,7 @@ export const location = {
 
 export const about = {
   title: "About & Resume",
-  line: "I love anime, horror movies, gaming, and most importantly challenging myself to design across multiple mediums! Looking to join a team that's open to experimenting and finding solutions to the world's most complex problems.",
+  line: "I love anime, horror movies, and gaming, and I push myself to design across multiple mediums. I want to join a team that experiments, ships, and takes on the messy, complex problems.",
   /** Put the PDF at /public/resume.pdf and set this to "/resume.pdf" */
   resumeUrl: "/resume.pdf" as string | null,
 };
