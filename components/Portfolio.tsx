@@ -22,7 +22,7 @@ const beforeAfterDelay = (id: string) =>
   -((visualWork.filter((v) => v.compare).findIndex((v) => v.id === id) * 4.5) % 10);
 import { LiveTime } from "./LiveTime";
 import { Lightbox, type LightboxItem } from "./Lightbox";
-import { ArrowUp, ChevronLeft, ChevronRight, Mail } from "./Icons";
+import { ArrowUp, ChevronLeft, ChevronRight, Close, Mail } from "./Icons";
 
 const muted = "var(--text-muted)";
 const meta = "rgba(232,220,214,0.6)";
@@ -373,6 +373,7 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
           onNext={() => go(1)}
         />
       )}
+      <EmailNote />
     </>
   );
 }
@@ -509,6 +510,7 @@ function ProfileCard({ ref }: { ref: React.Ref<HTMLElement> }) {
         <a
           className="cta"
           href={`mailto:${profile.email}`}
+          onClick={copyEmailFallback}
           style={{
             flex: "1 1 auto",
             minWidth: 0,
@@ -823,6 +825,7 @@ function CaseClosing({ next, onNext }: { next: LightboxItem; onNext: () => void 
         <a
           className="cta"
           href={`mailto:${profile.email}`}
+          onClick={copyEmailFallback}
           style={{
             height: 44,
             padding: "0 16px",
@@ -864,5 +867,88 @@ function CaseClosing({ next, onNext }: { next: LightboxItem; onNext: () => void 
         )}
       </div>
     </aside>
+  );
+}
+
+/* ---------------- Email fallback ----------------
+   A mailto link only opens something when the visitor has a default mail app.
+   Many don't (webmail users, a lot of Windows machines), so every email button
+   also copies the address and shows a short note with a Gmail link. The mailto
+   itself still runs. */
+
+function copyEmailFallback() {
+  navigator.clipboard?.writeText(profile.email).catch(() => {});
+  window.dispatchEvent(new Event("email-note"));
+}
+
+function EmailNote() {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const show = () => {
+      setShown(true);
+      if (t) clearTimeout(t);
+      t = setTimeout(() => setShown(false), 8000);
+    };
+    window.addEventListener("email-note", show);
+    return () => {
+      window.removeEventListener("email-note", show);
+      if (t) clearTimeout(t);
+    };
+  }, []);
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`;
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        position: "fixed",
+        left: "50%",
+        bottom: 16,
+        transform: "translateX(-50%)",
+        zIndex: 60,
+        width: "max-content",
+        maxWidth: "calc(100vw - 32px)",
+        pointerEvents: shown ? "auto" : "none",
+        opacity: shown ? 1 : 0,
+        transition: "opacity 0.2s ease-out",
+      }}
+    >
+      {shown && (
+        <div
+          style={{
+            background: "var(--card)",
+            boxShadow: "0 0 0 1px var(--line), 0 12px 32px rgba(0,0,0,0.6)",
+            borderRadius: 12,
+            padding: "12px 16px",
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            gap: "8px 16px",
+            fontSize: 13,
+            whiteSpace: "nowrap",
+          }}
+        >
+          <span style={{ color: "var(--text-muted)" }}>
+            Copied <span style={{ color: "var(--text)" }}>{profile.email}</span>
+          </span>
+          <span style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <a href={gmail} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", fontWeight: 500, textUnderlineOffset: 3 }}>
+              Open in Gmail
+            </a>
+            <button
+              type="button"
+              className="reset"
+              onClick={() => setShown(false)}
+              aria-label="Dismiss"
+              style={{ width: "auto", color: "var(--text-muted)", padding: 4, margin: -4, cursor: "pointer", display: "flex" }}
+            >
+              <Close size={14} />
+            </button>
+          </span>
+        </div>
+      )}
+    </div>
   );
 }

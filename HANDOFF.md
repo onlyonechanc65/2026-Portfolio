@@ -70,3 +70,4 @@ Read `CLAUDE.md` first (design brief). This file records what's built and what's
 - Dec 2: portal Impact now ends with "Results" (tree task success 37% to 70%; PSAT findability 20% to 67%; search as first click down 15%), replacing "Targets under measurement".
 - Dec 2: copy rewrites: title line uses "at" (Senior UX Designer at ServiceNow); new intro, closing line and About text; Image Builder summary ends "into about 3 minutes".
 - Dec 2: title unified as "Senior Product Designer" (profile and page title). The Aileen Aguilar quote keeps her own title. The resume PDF still says Senior UX Designer.
+- Dec 2: both email buttons (profile pill, "Email Chanc" in the case-study closing card) still use mailto, and also copy the address and show a note with "Open in Gmail" (`EmailNote` in Portfolio.tsx), since mailto does nothing without a default mail app.
