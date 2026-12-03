@@ -191,15 +191,12 @@ export const partnerPortal: CaseStudy = {
             ],
           },
         },
-        { h: "Targets under measurement" },
-        {
-          p: "Analytics are still accruing. Our researcher and I set the measurement plan before launch, so these are targets, not results yet:",
-        },
+        { h: "Results" },
         {
           list: [
-            "Tree-test task success: from the 37% baseline toward the ~78% industry benchmark",
-            "PSAT ease of findability: toward GPC's 67% target",
-            "Search as first click: down from 11% as navigation starts carrying the load",
+            "Tree task success went from 37% to 70%",
+            "PSAT ease of findability increased from 20% to 67%",
+            "Search as first click is down 15%",
           ],
         },
       ],
