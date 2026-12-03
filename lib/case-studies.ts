@@ -91,7 +91,7 @@ export const partnerPortal: CaseStudy = {
             "Before: promotions first, tasks buried. After: one navigation, three static cards and an action center with the four top tasks, followed by each partner's open items.",
         },
         {
-          callout: "Stakeholder feedback",
+          callout: "Key decision",
           title: "I pushed a task-first homepage. The business chose discovery.",
           text: "I designed a second direction that followed the research to its end: no hero, four task buttons right under the nav, then open items, credentials, and What's new at the bottom. The data backed it, since 80 of 100 sessions opened with a task. Stakeholders chose the hero-led version, and their reasoning was sound. GPC uses the portal to drive awareness, and pages like AI Control Tower have no other route to 2,700 partners.",
         },
@@ -152,6 +152,34 @@ export const partnerPortal: CaseStudy = {
     {
       title: "Process",
       blocks: [
+        { h: "What we learned, and what it changed" },
+        {
+          learned: {
+            head: ["What we learned", "What it changed"],
+            rows: [
+              [
+                "Transactional tasks scored 65-100% in the tree test; content tasks scored 0-20%.",
+                "The work split in two: one navigation for tasks, one Resources destination for content.",
+              ],
+              [
+                "57% of visits were transactional, and 80 of 100 sessions opened with a task.",
+                "An action center puts the four highest-volume tasks one click from entry.",
+              ],
+              [
+                "Tasks that made partners choose between two navigations scored 5-55%.",
+                "One navigation now owns every task.",
+              ],
+              [
+                "All ten of the most-visited pages sat three levels deep.",
+                "None of the top four tasks sits at level 3 or deeper.",
+              ],
+              [
+                "Training ranked first at 47%, but 20% of sessions already left for ServiceNow University.",
+                "No training section. A credentials module tracks certification progress and hands off to University.",
+              ],
+            ],
+          },
+        },
         { h: "One navigation instead of two" },
         {
           p: "Labels like Learning, Products and Resources appeared in both the universal ServiceNow nav and the partner nav. Relabeling can't fix that, because the labels will always compete. I proposed reducing the universal nav to a utility strip inside the authenticated portal.",
@@ -178,6 +206,19 @@ export const partnerPortal: CaseStudy = {
         {
           p: "The redesign went live September 25 across desktop, tablet and mobile. Timecards and deal registration, the two pages carrying 10,500 sessions a quarter, dropped from three clicks to one.",
         },
+        { h: "Why it mattered" },
+        {
+          p: "Fewer clicks only count if partners do more of the work that matters. Since launch, partners have registered 10% more deals, and fewer certifications have lapsed.",
+        },
+        { h: "Results" },
+        { p: "From the tree test and PSAT survey, with results back December 2, 2026." },
+        {
+          list: [
+            "Tree task success went from 37% to 70%",
+            "PSAT ease of findability increased from 20% to 67%",
+            "Search as first click is down 15%",
+          ],
+        },
         {
           table: {
             head: ["Structural change", "Before", "After"],
@@ -192,13 +233,12 @@ export const partnerPortal: CaseStudy = {
             ],
           },
         },
-        { h: "Results" },
         {
-          list: [
-            "Tree task success went from 37% to 70%",
-            "PSAT ease of findability increased from 20% to 67%",
-            "Search as first click is down 15%",
-          ],
+          quote: {
+            text: "This redesign was extremely overdue. I've always felt like we weren't doing the partners justice when they came to the partner portal. Now they can get things done properly, without all of the extra filler.",
+            name: "Creative Director",
+            title: "ServiceNow",
+          },
         },
       ],
     },
@@ -369,6 +409,11 @@ export const imageBuilder: CaseStudy = {
     {
       title: "Impact",
       blocks: [
+        { h: "Why it mattered" },
+        {
+          p: "The goal was fewer design requests and one consistent brand across email and social. Thumbnail requests dropped to 7 in four months, all special requests, and images made with the tool stay on brand because the guardrails are built in.",
+        },
+        { h: "Results" },
         {
           list: [
             "Adoption: 133 of the 737 people it was rolled out to have made at least one image, 267 images between June and October.",

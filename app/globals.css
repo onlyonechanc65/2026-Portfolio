@@ -823,3 +823,49 @@ html[data-keyboard] .marquee-list li:focus-visible {
   font-weight: 500;
   color: var(--text-muted);
 }
+
+/* "What we learned / what it changed": two text columns in a case study, stacked on narrow frames */
+.learned {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.5;
+}
+.learned-head,
+.learned-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.learned-head {
+  padding-top: 0;
+  padding-bottom: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.learned-head > span:last-child {
+  display: none;
+}
+.learned-row > span {
+  text-wrap: pretty;
+}
+.learned-row > span:last-child::before {
+  content: "\2192\00a0";
+  color: var(--text-muted);
+}
+@media (min-width: 760px) {
+  .learned-head,
+  .learned-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .learned-head > span:last-child {
+    display: inline;
+  }
+  .learned-row > span:last-child::before {
+    content: none;
+  }
+}

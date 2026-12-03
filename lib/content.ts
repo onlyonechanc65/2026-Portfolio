@@ -20,7 +20,7 @@ import { projects } from "./projects";
 import { IMG } from "./images.generated";
 
 /** The four kinds of story beats the case studies call out */
-export type CalloutKind = "Wrong turn" | "Research that changed direction" | "Tradeoff" | "Stakeholder feedback";
+export type CalloutKind = "Wrong turn" | "Research that changed direction" | "Tradeoff" | "Stakeholder feedback" | "Key decision";
 
 export type Figure = {
   /** "stack": full width, one under another. "pair"/"trio": side by side (stacks on phones). */
@@ -40,7 +40,9 @@ export type Block =
   /** An animated preview in place of still figures; `alt` describes it for screen readers */
   | { preview: "portal"; alt: string; caption: string }
   | { table: { head: string[]; rows: string[][] } }
-  | { quote: { text: string; name: string; title: string } };
+  | { quote: { text: string; name: string; title: string } }
+  /** Two text columns, e.g. what research showed beside what it changed; stacks on narrow frames */
+  | { learned: { head: [string, string]; rows: [string, string][] } };
 
 export type CaseStudy = {
   slug: string;

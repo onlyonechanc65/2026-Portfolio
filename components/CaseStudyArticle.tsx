@@ -192,6 +192,22 @@ function BlockView({ b }: { b: Block }) {
       </div>
     );
   }
+  if ("learned" in b) {
+    return (
+      <div className="learned" role="table" aria-label={`${b.learned.head[0]} and ${b.learned.head[1]}`}>
+        <div role="row" className="learned-head">
+          <span role="columnheader">{b.learned.head[0]}</span>
+          <span role="columnheader">{b.learned.head[1]}</span>
+        </div>
+        {b.learned.rows.map(([l, c]) => (
+          <div role="row" key={l} className="learned-row">
+            <span role="cell" style={{ color: muted }}>{l}</span>
+            <span role="cell">{c}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
   if ("quote" in b) {
     return (
       <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 8, paddingLeft: 16, borderLeft: "2px solid var(--line)" }}>
