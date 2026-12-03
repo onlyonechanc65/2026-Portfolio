@@ -48,6 +48,8 @@ export type CaseStudy = {
   title: string;
   role: string;
   outcome: string;
+  /** One line under the title on the card: the problem, before the outcome */
+  problem?: string;
   product: string;
   summary: string;
   hero?: Img;
@@ -107,13 +109,13 @@ export const clients = {
    * shows its name as text until a logo is added.
    */
   items: [
-    { name: "ServiceNow", src: "/clients/servicenow.png", w: 661, h0: 96, h: 14 },
-    { name: "T. Rowe Price", src: "/clients/t-rowe-price.png", w: 639, h0: 96, h: 15 },
-    { name: "Aerotek", src: "/clients/aerotek.png", w: 156, h0: 96, h: 30 },
-    { name: "PointClickCare", src: "/clients/pointclickcare.png", w: 798, h0: 96, h: 13 },
-    { name: "Under Armour", src: "/clients/under-armour.png", w: 169, h0: 96, h: 22 },
-    { name: "Stanley Black & Decker", src: "/clients/stanley-black-decker.png", w: 123, h0: 96, h: 30 },
-  ] as { name: string; src: string | null; w: number; h0: number; h: number }[],
+    { name: "ServiceNow", src: "/clients/servicenow.png", w: 661, h0: 96, h: 14, role: "Senior Product Designer", years: "2024 - Present" },
+    { name: "T. Rowe Price", src: "/clients/t-rowe-price.png", w: 639, h0: 96, h: 15, role: "Senior Graphic Designer", years: "2023 - 2024" },
+    { name: "Aerotek", src: "/clients/aerotek.png", w: 156, h0: 96, h: 30, role: "Brand Designer", years: "2021 - 2023" },
+    { name: "PointClickCare", src: "/clients/pointclickcare.png", w: 798, h0: 96, h: 13, role: "UX Designer", years: "2020 - 2021" },
+    { name: "Under Armour", src: "/clients/under-armour.png", w: 169, h0: 96, h: 22, role: "Graphic Designer", years: "2019" },
+    { name: "Stanley Black & Decker", src: "/clients/stanley-black-decker.png", w: 123, h0: 96, h: 30, role: "Graphic Designer", years: "2018 - 2019" },
+  ] as { name: string; src: string | null; w: number; h0: number; h: number; role: string; years: string }[],
 };
 
 export const location = {

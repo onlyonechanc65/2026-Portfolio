@@ -20,7 +20,7 @@ Design and build brief for my personal portfolio. Read this before making any de
 - Name: Chanc Baylor
 - Title line: Senior Product Designer at ServiceNow
 - Intro: "I design task-first enterprise experiences, portals, navigation, and internal tools that get people to the right task fast."
-- Bullets:
+- Bullets (under a small "Proof" label):
   - Onboarding drop-off cut by 35%
   - 30+ experiences shipped for a B2B partner portal in 2 years
   - Time-to-publish cut from two weeks to 3-4 days using Claude

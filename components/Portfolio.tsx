@@ -48,10 +48,12 @@ const stepFrom = (i: number, dir: 1 | -1) => {
 const workIndex = (id: string) => items.findIndex((it) => it.kind === "work" && it.w.id === id);
 const galleryIndex = items.findIndex((it) => it.kind === "stack");
 
-const caseIndex = (slug: string) => items.findIndex((it) => it.kind === "case" && it.cs.slug === slug);
+/* Case studies and wall projects each have a /work/<slug> page; the gallery stays on / */
+const caseIndex = (slug: string) =>
+  items.findIndex((it) => (it.kind === "case" && it.cs.slug === slug) || (it.kind === "work" && it.w.id === slug));
 const urlFor = (i: number | null) => {
   const it = i === null ? null : items[i];
-  return it?.kind === "case" ? `/work/${it.cs.slug}` : "/";
+  return it?.kind === "case" ? `/work/${it.cs.slug}` : it?.kind === "work" ? `/work/${it.w.id}` : "/";
 };
 
 export function Portfolio({ initialSlug }: { initialSlug?: string }) {
@@ -59,6 +61,7 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
   const [open, setOpen] = useState<number | null>(initial >= 0 ? initial : null);
   const [showPill, setShowPill] = useState(false);
   const [logosPaused, setLogosPaused] = useState(false);
+  const [activeClient, setActiveClient] = useState<number | null>(null);
 
   const openerRef = useRef<HTMLElement | null>(null);
   const pushedRef = useRef(false);
@@ -205,13 +208,25 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
                   )}
                 </button>
               </div>
-              {/* Logos scroll in a continuous loop; the list renders twice so the loop is seamless */}
-              <div className={`marquee${logosPaused ? " paused" : ""}`}>
+              {/* Logos scroll in a continuous loop; the list renders twice so the loop is seamless.
+                  Hovering, focusing or tapping a logo pauses the strip and names my role below. */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <div className={`marquee${logosPaused ? " paused" : ""}`} onMouseLeave={(e) => {
+                // After a tap, touch browsers send a mouseleave; keep the caption while the tapped logo has focus
+                if (!e.currentTarget.contains(document.activeElement)) setActiveClient(null);
+              }}>
                 <div className="marquee-track">
                   {[0, 1].map((copy) => (
                     <ul key={copy} className="marquee-list" aria-hidden={copy === 1 ? true : undefined}>
-                      {clients.items.map((c) => (
-                        <li key={c.name}>
+                      {clients.items.map((c, i) => (
+                        <li
+                          key={c.name}
+                          tabIndex={copy === 0 ? 0 : -1}
+                          onMouseEnter={() => setActiveClient(i)}
+                          onFocus={() => setActiveClient(i)}
+                          onBlur={() => setActiveClient(null)}
+                          onClick={() => setActiveClient(i)}
+                        >
                           {c.src ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
@@ -224,11 +239,26 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
                           ) : (
                             <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1 }}>{c.name}</span>
                           )}
+                          {copy === 0 && <span className="sr-only">{`, ${c.role}, ${c.years}`}</span>}
                         </li>
                       ))}
                     </ul>
                   ))}
                 </div>
+              </div>
+              <p aria-hidden="true" className="client-role" style={{ margin: 0, fontSize: 12, lineHeight: "16px", height: 16, color: meta, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                {activeClient !== null ? (
+                  <>
+                    <span style={{ color: "var(--text)" }}>{clients.items[activeClient].name}</span>
+                    {` · ${clients.items[activeClient].role} · ${clients.items[activeClient].years}`}
+                  </>
+                ) : (
+                  <>
+                    <span className="hint-hover">Hover a logo to see my role</span>
+                    <span className="hint-tap">Tap a logo to see my role</span>
+                  </>
+                )}
+              </p>
               </div>
             </section>
 
@@ -286,7 +316,8 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
 
           {/* ============ MAIN ============ */}
           <main className="main" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            <h2 className="sr-only case-row-label">Featured case studies</h2>
+            <section className="case-row-section" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <h2 className="wall-label">Featured case studies</h2>
             <div
               className="case-row"
               style={{
@@ -299,18 +330,21 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
                 <CaseCard key={cs.slug} cs={cs} onClick={linkOpen(i)} />
               ))}
             </div>
+            </section>
 
-            <h2 className="sr-only">Selected work</h2>
+            <section style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <h2 className="wall-label">Selected work</h2>
             {/* Bento: cell sizes are set per project in globals.css (.b-<id>) */}
             <div className="bento-wrap">
               <div className="bento">
                 {visualWork.map((w) => (
                   <div key={w.id} className={`bento-cell b-${w.id}`}>
-                    <WorkCard w={w} onClick={() => openAt(workIndex(w.id))} />
+                    <WorkCard w={w} onClick={linkOpen(workIndex(w.id))} />
                   </div>
                 ))}
               </div>
             </div>
+            </section>
           </main>
         </div>
       </div>
@@ -458,6 +492,8 @@ function ProfileCard({ ref }: { ref: React.Ref<HTMLElement> }) {
         </p>
       </div>
       <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: muted, textWrap: "pretty" }}>{profile.intro}</p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <h3 style={{ margin: 0, fontSize: 12, fontWeight: 500, color: meta }}>Proof</h3>
       <ul
         style={{
           margin: 0,
@@ -481,6 +517,7 @@ function ProfileCard({ ref }: { ref: React.Ref<HTMLElement> }) {
           </li>
         ))}
       </ul>
+      </div>
       <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: muted, textWrap: "pretty" }}>{profile.closing}</p>
       <div style={{ display: "flex", alignItems: "center", gap: 8, paddingTop: 4, flexWrap: "nowrap" }}>
         <a
@@ -500,12 +537,14 @@ function ProfileCard({ ref }: { ref: React.Ref<HTMLElement> }) {
             justifyContent: "center",
             textDecoration: "none",
             color: "var(--text)",
-            fontSize: 15,
-            fontWeight: 700,
-            letterSpacing: "-0.02em",
           }}
         >
-          in
+          {/* Drawn, not typed: as text, "in" ran into the email and read as "inbaylorchanc@…" to crawlers */}
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <circle cx="2.9" cy="2.9" r="1.6" />
+            <rect x="1.6" y="5.9" width="2.6" height="8.6" rx="0.3" />
+            <path d="M6.2 5.9h2.5v1.2c.5-.8 1.4-1.4 2.8-1.4 2 0 3 1.3 3 3.6v5.2h-2.6V9.8c0-1.2-.4-1.9-1.4-1.9-1.1 0-1.7.8-1.7 2v4.6H6.2z" />
+          </svg>
         </a>
         <a
           className="cta"
@@ -544,7 +583,7 @@ function CaseCard({ cs, onClick }: { cs: CaseStudy; onClick: (e: MouseEvent<HTML
       href={`/work/${cs.slug}`}
       onClick={onClick}
       className="card-hover"
-      aria-label={`Read case study ${cs.num}: ${cs.title}. ${cs.role}, ${cs.outcome}`}
+      aria-label={`Read case study ${cs.num}: ${cs.title}. ${cs.role}. ${cs.problem ? `${cs.problem} ` : ""}${cs.outcome}`}
       style={{ ...cardBase, overflow: "hidden", display: "block", textDecoration: "none", color: "inherit" }}
     >
       {cs.cardSlides?.length ? (
@@ -566,9 +605,10 @@ function CaseCard({ cs, onClick }: { cs: CaseStudy; onClick: (e: MouseEvent<HTML
         <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
           <span style={{ fontSize: 12, fontWeight: 500, color: meta }}>Case study {cs.num}</span>
           <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.015em" }}>{cs.title}</span>
-          <span style={{ display: "flex", flexDirection: "column", fontSize: 13, lineHeight: 1.45, color: muted }}>
-            <span>{cs.role}</span>
-            <span style={{ textWrap: "balance" }}>{cs.outcome}</span>
+          <span style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13, lineHeight: 1.45, color: muted }}>
+            <span style={{ fontSize: 12, color: meta }}>{cs.role}</span>
+            {cs.problem && <span style={{ textWrap: "pretty" }}>{cs.problem}</span>}
+            <span style={{ textWrap: "balance", color: "var(--text)" }}>{cs.outcome}</span>
           </span>
         </div>
         <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 12, fontWeight: 500, whiteSpace: "nowrap" }}>
@@ -579,13 +619,14 @@ function CaseCard({ cs, onClick }: { cs: CaseStudy; onClick: (e: MouseEvent<HTML
   );
 }
 
-function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
+function WorkCard({ w, onClick }: { w: VisualWork; onClick: (e: MouseEvent<HTMLAnchorElement>) => void }) {
   return (
-    <button
-      className="reset card-hover"
+    <a
+      href={`/work/${w.id}`}
+      className="card-hover"
       aria-label={`Open project: ${w.title}, ${w.type}${w.compare ? ". Before and after" : ""}`}
       onClick={onClick}
-      style={{ ...cardBase, overflow: "hidden", width: "100%", height: "100%", display: "flex", flexDirection: "column" }}
+      style={{ ...cardBase, overflow: "hidden", width: "100%", height: "100%", display: "flex", flexDirection: "column", color: "inherit", textDecoration: "none" }}
     >
       {/* The media keeps its own shape and is cover-fitted into whatever cell the bento gives it */}
       <div className="bento-media" style={{ ["--r" as string]: mediaRatio(w) } as CSSProperties}>
@@ -618,7 +659,7 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: () => void }) {
           <span style={{ fontSize: 11, color: meta }}>{w.type}</span>
         </div>
       )}
-    </button>
+    </a>
   );
 }
 
