@@ -6,7 +6,7 @@ Design and build brief for my personal portfolio. Read this before making any de
 
 ## 1. Project
 
-- **Owner:** Chanc Baylor, Senior UX / Product Designer
+- **Owner:** Chanc Baylor, Senior Product Designer
 - **Purpose:** Get hired for UI / UX / Product Design roles
 - **Audience:** Hiring managers, design leads and recruiters. They skim fast, so show who I am and my best work within 10 seconds, then reward anyone who digs in.
 - **Domain:** chancbaylor.com (already owned, on Vercel)
@@ -18,7 +18,7 @@ Design and build brief for my personal portfolio. Read this before making any de
 
 ### Approved profile copy (use exactly)
 - Name: Chanc Baylor
-- Title line: Senior UX Designer at ServiceNow
+- Title line: Senior Product Designer at ServiceNow
 - Intro: "I design task-first enterprise experiences, portals, navigation, and internal tools that get people to the right task fast."
 - Bullets:
   - Onboarding drop-off cut by 35%
@@ -26,7 +26,7 @@ Design and build brief for my personal portfolio. Read this before making any de
   - Time-to-publish cut from two weeks to 3-4 days using Claude
 - Closing line: "Research-led, I use usability testing and behavioral analytics to shape IA, design systems, and high-fidelity prototypes."
 - LinkedIn icon button + orange email pill (baylorchanc@gmail.com) on **one line**
-- "Currently at" card: ServiceNow / Senior UX Designer / 2024 – Present
+- "Currently at" card: ServiceNow / Senior Product Designer / 2024 – Present
 
 ### Approved layout decisions
 - Left column (320px on desktop): Profile, Currently at, Clients, Location (Baltimore, Maryland + live time), About & Resume (orange "View resume"), Photo stack

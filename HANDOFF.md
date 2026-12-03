@@ -69,3 +69,4 @@ Read `CLAUDE.md` first (design brief). This file records what's built and what's
 - Dec 2: **spacing scale 4/8/12/16/24**: 16px card/tile/callout padding and page padding; 8px gaps between cards, tiles and list items; 24px between sections (case-study sections, case row to bento, sidebar to work on tablet, case-study page edge). 4/12 for tight label pairs.
 - Dec 2: portal Impact now ends with "Results" (tree task success 37% to 70%; PSAT findability 20% to 67%; search as first click down 15%), replacing "Targets under measurement".
 - Dec 2: copy rewrites: title line uses "at" (Senior UX Designer at ServiceNow); new intro, closing line and About text; Image Builder summary ends "into about 3 minutes".
+- Dec 2: title unified as "Senior Product Designer" (profile and page title). The Aileen Aguilar quote keeps her own title. The resume PDF still says Senior UX Designer.
