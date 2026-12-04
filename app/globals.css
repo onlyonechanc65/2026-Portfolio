@@ -115,6 +115,14 @@ a {
   min-width: 0;
 }
 
+/* Desktop: the left column stays in view while the work scrolls (top is set in Portfolio.tsx) */
+@media (min-width: 1024px) {
+  .side {
+    position: sticky;
+    top: var(--side-top, 16px);
+  }
+}
+
 @media (max-width: 1023px) {
   .side {
     flex: 1 1 100%;

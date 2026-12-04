@@ -66,6 +66,7 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
   const openerRef = useRef<HTMLElement | null>(null);
   const pushedRef = useRef(false);
   const profileRef = useRef<HTMLElement | null>(null);
+  const sideRef = useRef<HTMLElement | null>(null);
 
   /* ---------- Open / close / navigate, kept in sync with the URL ---------- */
   const openAt = useCallback((i: number) => {
@@ -155,6 +156,27 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
     return () => io.disconnect();
   }, []);
 
+  /* ---------- Sticky left column (desktop) ----------
+     Pins at the top when it fits the viewport; when it's taller, it scrolls with the page
+     until its last card is in view, then sticks there so nothing in it is ever unreachable. */
+  useEffect(() => {
+    const el = sideRef.current;
+    if (!el) return;
+    const PAD = 16;
+    const update = () => {
+      const top = Math.min(PAD, window.innerHeight - el.offsetHeight - PAD);
+      el.style.setProperty("--side-top", `${top}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   const linkOpen = (i: number) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
@@ -170,7 +192,7 @@ export function Portfolio({ initialSlug }: { initialSlug?: string }) {
       >
         <div className="shell" style={{ display: "flex", flexWrap: "wrap", gap: "24px 8px", alignItems: "flex-start" }}>
           {/* ============ LEFT COLUMN ============ */}
-          <aside className="side" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <aside ref={sideRef} className="side" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <ProfileCard ref={profileRef} />
 
             {/* Clients */}
