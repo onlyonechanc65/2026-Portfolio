@@ -628,8 +628,14 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: (e: MouseEvent<HTMLA
       onClick={onClick}
       style={{ ...cardBase, overflow: "hidden", width: "100%", height: "100%", display: "flex", flexDirection: "column", color: "inherit", textDecoration: "none" }}
     >
-      {/* The media keeps its own shape and is cover-fitted into whatever cell the bento gives it */}
+      {/* The media keeps its own shape and is cover-fitted into whatever cell the bento gives it.
+          A portrait phone recording is shown whole instead, centred on the card. */}
       <div className="bento-media" style={{ ["--r" as string]: mediaRatio(w) } as CSSProperties}>
+        {w.video?.fit === "phone" ? (
+          <div className="bento-phone">
+            <LoopVideo src={w.video.src} poster={w.video.poster} style={{ width: "auto", height: "100%", borderRadius: "6.3cqh" }} />
+          </div>
+        ) : (
         <div className="bento-fit">
       {w.animated === "crm-events" && w.image ? (
         <CrmEventsPreview still={w.image} />
@@ -652,6 +658,7 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: (e: MouseEvent<HTMLA
         />
       )}
         </div>
+        )}
       </div>
       {(w.captioned || w.result) && (
         <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 4, flexShrink: 0 }}>
@@ -667,6 +674,7 @@ function WorkCard({ w, onClick }: { w: VisualWork; onClick: (e: MouseEvent<HTMLA
 
 /** Width / height of a wall card's media, so the bento can cover-fit it. */
 function mediaRatio(w: VisualWork) {
+  if (w.video?.fit === "phone") return 4 / 5; // card shape around a centred portrait screen
   const m = w.video?.poster ?? w.slideshow?.[0] ?? w.compare?.after ?? w.image;
   return m ? m.width / m.height : 1;
 }

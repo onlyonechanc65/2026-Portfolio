@@ -156,7 +156,7 @@ function BuilderPreview({ aspect }: { aspect: string }) {
    With hoverPlay, mouse users see the poster until they hover or focus the
    card, so the wall doesn't have everything moving at once. Touch devices
    (no hover) still autoplay while on screen. */
-export function LoopVideo({ src, poster, hoverPlay = false }: { src: string; poster: Img; hoverPlay?: boolean }) {
+export function LoopVideo({ src, poster, hoverPlay = false, style }: { src: string; poster: Img; hoverPlay?: boolean; style?: CSSProperties }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
@@ -205,7 +205,7 @@ export function LoopVideo({ src, poster, hoverPlay = false }: { src: string; pos
       playsInline
       preload="metadata"
       aria-hidden="true"
-      style={{ display: "block", width: "100%", height: "auto", aspectRatio: `${poster.width} / ${poster.height}`, background: "var(--ph)" }}
+      style={{ display: "block", width: "100%", height: "auto", aspectRatio: `${poster.width} / ${poster.height}`, background: "var(--ph)", ...style }}
     />
   );
 }

@@ -303,10 +303,22 @@ function VisualDetail({ item }: { item: Exclude<LightboxItem, { kind: "case" }> 
 
   // A project with an animation: description and impact, then the animation as its screen
   if (item.kind === "work" && item.w.video) {
+    const v = item.w.video;
     return (
       <div style={{ display: "flex", flexDirection: "column" }}>
         {item.w.summary && <Summary s={item.w.summary} />}
-        <LoopVideo src={item.w.video.src} poster={item.w.video.poster} />
+        {v.fit === "phone" ? (
+          // A portrait phone screen: whole, centred and no taller than the viewport
+          <div style={{ display: "flex", justifyContent: "center", padding: "0 24px 24px" }}>
+            <LoopVideo
+              src={v.src}
+              poster={v.poster}
+              style={{ width: `min(100%, calc((100vh - 140px) * ${v.poster.width / v.poster.height}))`, borderRadius: 24 }}
+            />
+          </div>
+        ) : (
+          <LoopVideo src={v.src} poster={v.poster} />
+        )}
       </div>
     );
   }

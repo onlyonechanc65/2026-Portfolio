@@ -6,6 +6,27 @@ const img = (key: keyof typeof IMG, alt: string): Img => ({ ...IMG[key], alt });
 /* Visual-work projects on the wall, in the order they should appear. */
 export const projects: VisualWork[] = [
   {
+    id: "chase-signup-screens",
+    title: "Chase sign-up screens with dither animation",
+    type: "Motion design · Mobile UI · Concept",
+    captioned: true,
+    placeholderHeight: 0,
+    video: {
+      src: "/work/chase-signup/chase-signup.mp4",
+      fit: "phone",
+      poster: img(
+        "chase-signup/poster",
+        "Chase mobile sign-up screen with a ring of dithered blue coins above the headline Enjoy $400 for new Chase checking customers, with Log in and Open an account buttons."
+      ),
+    },
+    summary: {
+      about:
+        "A concept for the Chase mobile app's sign-up carousel: three onboarding screens for checking, credit cards and business banking, each led by a looping 3D animation in a retro dither style, in Chase blue on the app's navy.",
+      did: "I designed the screens in Figma, then built the animations and the swipe sequence with Claude: a bloom of coins, a pair of credit cards and a vault door, rendered in code at 60fps in the screens' own colors so each one sits on the background with no visible edge.",
+      results: [],
+    },
+  },
+  {
     id: "armis-launch",
     title: "Interaction design and landing page for Armis launch",
     type: "Interaction design · Landing page",

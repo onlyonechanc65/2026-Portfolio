@@ -80,8 +80,9 @@ export type VisualWork = {
   result?: string;
   /** Short write-up shown above the images in the lightbox */
   summary?: { about: string; did?: string; results: string[] };
-  /** Looping silent video on the wall card (the poster is its still frame) */
-  video?: { src: string; poster: Img };
+  /** Looping silent video on the wall card (the poster is its still frame).
+      fit "phone": a portrait screen recording shown whole and centred on the card, not cover-cropped */
+  video?: { src: string; poster: Img; fit?: "phone" };
   /** A custom animated thumbnail on the wall card (the image stays the still and reduced-motion fallback) */
   animated?: "crm-events";
   /** Wall card crossfades through these (the first is the still and reduced-motion frame) */
