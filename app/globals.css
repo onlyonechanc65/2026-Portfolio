@@ -219,15 +219,16 @@ a {
   }
 }
 /* 4 columns: Chase as a tall phone-width card top left (its two rows add up to the 804x1748
-   screen at one column wide, plus room for its title to wrap to two lines), Armis wide beside it, then Aerotek + T. Rowe Price;
+   screen at one column wide, plus room for its title to wrap to two lines), T. Rowe Price wide beside it
+   (its collage crops well), then Aerotek + Armis (2 columns matches Armis's 2.34 shape);
    LinkedIn and a wide Colby below */
 @container (min-width: 880px) {
   .bento {
     --c: calc((100cqw - 24px) / 4);
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas:
-      "chase armis armis armis"
-      "chase aerotek trowe trowe"
+      "chase trowe trowe trowe"
+      "chase aerotek armis armis"
       "linkedin colby colby colby";
     grid-template-rows: calc(var(--c) * 1.2 + 41px) calc(var(--c) * 0.974 + 41px) calc(var(--c) * 1.4 + 68px);
   }
